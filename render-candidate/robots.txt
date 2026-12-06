@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stsweettimes.github.io/sitemap.xml
