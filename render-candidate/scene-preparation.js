@@ -1,1 +1,0 @@
-const e=new Map;export function registerScenePreparation(r,t,n="light"){if(typeof r!=="string"||typeof t!=="function")throw new TypeError("Invalid scene preparation.");e.set(r,{id:r,prepare:t,category:n});return()=>e.delete(r)}export function getScenePreparations(){return[...e.values()]}

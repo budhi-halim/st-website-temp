@@ -1,7 +1,0 @@
-/* Independent visual layer: never turn the header into a backdrop root.
-   Its controls keep their original geometry, contrast and glass sampling. */body[data-variant=landscape] .site-header::before{content:'';position:absolute;inset:0 0 auto;height:calc(100% + 72px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,
-    rgb(23 42 33 / .38) 0%,
-    rgb(23 42 33 / .29) 22%,
-    rgb(23 42 33 / .14) 48%,
-    rgb(23 42 33 / .035) 76%,
-    rgb(23 42 33 / 0) 100%);opacity:var(--header-shade,0);/* Direct scroll tracking has no time lag, including reduced-motion mode. */transition:none;will-change:opacity}@media(forced-colors:active){body[data-variant=landscape] .site-header::before{display:none}}
