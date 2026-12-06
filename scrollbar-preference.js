@@ -1,0 +1,1 @@
+export function supportsSmoothScrollbar(e){return Boolean(e?.requestAnimationFrame&&e.matchMedia&&e.PointerEvent&&e.ResizeObserver&&e.Element?.prototype.setPointerCapture)}export function prefersSmoothScrollbar(e){return supportsSmoothScrollbar(e)&&e.matchMedia("(hover: hover) and (pointer: fine)").matches&&!e.matchMedia("(forced-colors: active)").matches}
