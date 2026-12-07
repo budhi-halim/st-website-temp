@@ -32,3 +32,11 @@ path is restored, retaining the earlier redundant-work fixes, eager startup
 image preparation, stable mobile scenery, and approved visual assets.
 No device-level frame-rate improvement is asserted by this release.
 
+Loading sequence — 7 December 2026
+Every navigation starts with a plain white or black screen selected by the
+current device color preference, independently of the website atmosphere.
+The illustrated loader appears only after its own images and fonts are ready.
+Its edge foliage enters from outside the viewport, settles into a gentle
+continuous sway, and stops when loading finishes. The prepared page is revealed
+with a 1.4-second fade (a short opacity-only fade for reduced motion).
+Loader failures retain retry/basic-view recovery. No build step is required.
