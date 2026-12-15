@@ -1,0 +1,401 @@
+{
+  "events": [
+    {
+      "date": "2023-05-13",
+      "endDate": "2023-05-14",
+      "name": "Santo Matias Rasul Fair 2023",
+      "id": "smr-fair-2023"
+    },
+    {
+      "date": "2023-11-18",
+      "name": "KAJ Fair 2023",
+      "photoSlug": "kaj-fair-2023",
+      "featured": true,
+      "id": "kaj-fair-2023"
+    },
+    {
+      "date": "2024-03-12",
+      "name": {
+        "id": "Unio KAJ di Paroki Kosambi Baru",
+        "en": "Unio KAJ at Kosambi Baru Parish"
+      },
+      "photoSlug": "event-unio",
+      "featured": true,
+      "id": "unio-kaj-2024"
+    },
+    {
+      "date": "2024-04-28",
+      "name": {
+        "id": "Bazaar Minggu Panggilan di Paroki Kosambi Baru",
+        "en": "Minggu Panggilan Bazaar at Kosambi Baru Parish"
+      },
+      "id": "minggu-panggilan-2024"
+    },
+    {
+      "date": "2024-05-18",
+      "endDate": "2024-05-19",
+      "name": "Santo Matias Rasul Fair 2024",
+      "id": "smr-fair-may-2024"
+    },
+    {
+      "date": "2024-11-16",
+      "name": "KAJ Fair 2024",
+      "id": "kaj-fair-2024"
+    },
+    {
+      "date": "2024-12-07",
+      "endDate": "2024-12-08",
+      "name": "Santo Matias Rasul Fair 2024",
+      "id": "smr-fair-december-2024"
+    },
+    {
+      "date": "2025-06-20",
+      "name": {
+        "id": "Bazaar Jakpreneur HUT DKI Jakarta di Walikota JakBar",
+        "en": "Jakpreneur Bazaar for Jakarta’s Anniversary at the West Jakarta Mayor’s Office"
+      },
+      "id": "jakpreneur-jakarta-anniversary-2025"
+    },
+    {
+      "date": "2025-08-02",
+      "name": {
+        "id": "Goodie Bag, display dan penjualan produk di Strategic Meeting 2025–2026 Yayasan Atma Jaya",
+        "en": "Goodie bags, product display and sales at Yayasan Atma Jaya’s 2025–2026 Strategic Meeting"
+      },
+      "id": "atma-jaya-strategic-meeting-2025"
+    },
+    {
+      "date": "2025-11-15",
+      "endDate": "2025-11-16",
+      "name": {
+        "id": "Bazaar Jakpreneur di Paroki Kosambi Baru",
+        "en": "Jakpreneur Bazaar at Kosambi Baru Parish"
+      },
+      "id": "jakpreneur-kosambi-2025"
+    },
+    {
+      "date": "2026-05-23",
+      "endDate": "2026-05-24",
+      "name": {
+        "id": "Bazaar Jakpreneur di Paroki Kosambi Baru",
+        "en": "Jakpreneur Bazaar at Kosambi Baru Parish"
+      },
+      "id": "jakpreneur-kosambi-2026"
+    },
+    {
+      "date": "2026-08-08",
+      "endDate": "2026-08-09",
+      "name": {
+        "id": "Bazaar Boga Nusantara di Paroki Kedoya",
+        "en": "Boga Nusantara Bazaar at Kedoya Parish"
+      },
+      "id": "boga-nusantara-2026"
+    }
+  ],
+  "workshops": [
+    {
+      "date": "2023-03-18",
+      "name": {
+        "id": "WK Santa Regina, Paroki Kosambi Baru",
+        "en": "WK Santa Regina, Kosambi Baru Parish"
+      },
+      "id": "santa-regina-2023"
+    },
+    {
+      "date": "2023-06-24",
+      "name": {
+        "id": "Umat Wilayah 1, Paroki Kosambi Baru",
+        "en": "Wilayah 1 Community, Kosambi Baru Parish"
+      },
+      "id": "wilayah-1-kosambi-2023"
+    },
+    {
+      "date": "2023-07-29",
+      "name": {
+        "id": "Komunitas Lansia, Paroki Kosambi Baru",
+        "en": "Seniors’ Community, Kosambi Baru Parish"
+      },
+      "id": "lansia-kosambi-2023"
+    },
+    {
+      "date": "2023-07-29",
+      "name": {
+        "id": "WK Santo Thomas, Paroki Tomang",
+        "en": "WK Santo Thomas, Tomang Parish"
+      },
+      "id": "santo-thomas-2023"
+    },
+    {
+      "date": "2023-07-30",
+      "name": {
+        "id": "Panti Asuhan Pondok Damai, Kampung Sawah bersama Komunitas LOJF",
+        "en": "Pondok Damai Orphanage, Kampung Sawah, with Komunitas LOJF"
+      },
+      "photoSlug": "pondok-damai",
+      "featured": true,
+      "id": "pondok-damai-2023"
+    },
+    {
+      "date": "2023-09-23",
+      "name": {
+        "id": "WK Paroki Grogol",
+        "en": "WK Grogol Parish"
+      },
+      "id": "wk-grogol-2023"
+    },
+    {
+      "date": "2023-10-21",
+      "name": {
+        "id": "PSE dan LH Paroki Lubang Buaya",
+        "en": "PSE and LH, Lubang Buaya Parish"
+      },
+      "id": "pse-lh-lubang-buaya-2023"
+    },
+    {
+      "date": "2023-11-04",
+      "name": "Komunitas Hijau Taman Kebon Jeruk",
+      "id": "komunitas-hijau-2023"
+    },
+    {
+      "date": "2023-12-10",
+      "name": {
+        "id": "Panti Asuhan Pelayanan Kasih Bhakti Mandiri, Bekasi",
+        "en": "Pelayanan Kasih Bhakti Mandiri Orphanage, Bekasi"
+      },
+      "id": "pelayanan-kasih-bhakti-mandiri-2023"
+    },
+    {
+      "date": "2023-12-17",
+      "name": "Yayasan Felicia Angel Kids, Bekasi",
+      "id": "felicia-angel-kids-2023"
+    },
+    {
+      "date": "2024-01-21",
+      "name": "Yayasan Sosial Tangan Kasih, Tangerang",
+      "id": "tangan-kasih-2024"
+    },
+    {
+      "date": "2024-02-25",
+      "name": {
+        "id": "Panti Asuhan Kasih Mandiri Bersinar, Pasar Minggu",
+        "en": "Kasih Mandiri Bersinar Orphanage, Pasar Minggu"
+      },
+      "id": "kasih-mandiri-bersinar-2024"
+    },
+    {
+      "date": "2024-03-03",
+      "name": "Pusdiklat Buddhist - Sadar Indonesia, Serpong",
+      "photoSlug": "pusdiklat-buddhist",
+      "featured": true,
+      "id": "pusdiklat-buddhist-2024"
+    },
+    {
+      "date": "2024-03-11",
+      "name": {
+        "id": "Panti Asuhan Dorkas, Senen",
+        "en": "Dorkas Orphanage, Senen"
+      },
+      "id": "dorkas-2024"
+    },
+    {
+      "date": "2024-03-16",
+      "name": {
+        "id": "Paroki Cempaka Putih",
+        "en": "Cempaka Putih Parish"
+      },
+      "id": "cempaka-putih-2024"
+    },
+    {
+      "date": "2024-03-23",
+      "name": {
+        "id": "Panti Asuhan Mahkota Kasih Insani, Cililitan",
+        "en": "Mahkota Kasih Insani Orphanage, Cililitan"
+      },
+      "photoSlug": "panti-asuhan-mahkota-kasih-insani",
+      "id": "mahkota-kasih-insani-2024"
+    },
+    {
+      "date": "2024-03-24",
+      "name": "Vihara Padumuttara, Tangerang",
+      "id": "vihara-padumuttara-2024"
+    },
+    {
+      "date": "2024-05-01",
+      "name": {
+        "id": "WK Santa Clara, Paroki Pluit",
+        "en": "WK Santa Clara, Pluit Parish"
+      },
+      "id": "santa-clara-2024"
+    },
+    {
+      "date": "2024-07-07",
+      "name": {
+        "id": "WK Santa Faustina, Paroki Pluit",
+        "en": "WK Santa Faustina, Pluit Parish"
+      },
+      "id": "santa-faustina-2024"
+    },
+    {
+      "date": "2024-08-03",
+      "name": {
+        "id": "WK Santa Monika, Paroki Pluit",
+        "en": "WK Santa Monika, Pluit Parish"
+      },
+      "photoSlug": "wk-santa-monika-pluit",
+      "featured": true,
+      "id": "santa-monika-2024"
+    },
+    {
+      "date": "2024-08-04",
+      "name": {
+        "id": "Panti Asuhan Bina Matahari Bangsa, Jakarta Utara",
+        "en": "Bina Matahari Bangsa Orphanage, North Jakarta"
+      },
+      "id": "bina-matahari-bangsa-2024"
+    },
+    {
+      "date": "2024-08-24",
+      "name": {
+        "id": "WK Santa Antonia Patricia, Paroki Kosambi Baru",
+        "en": "WK Santa Antonia Patricia, Kosambi Baru Parish"
+      },
+      "id": "santa-antonia-patricia-2024"
+    },
+    {
+      "date": "2024-09-09",
+      "endDate": "2024-09-12",
+      "name": {
+        "id": "Bimtek Dinas PPKUKM DKI Jakarta di Rusun Flamboyan, Cengkareng",
+        "en": "Dinas PPKUKM DKI Jakarta Training at Rusun Flamboyan, Cengkareng"
+      },
+      "photoSlug": "rusun-flamboyan",
+      "featured": true,
+      "id": "rusun-flamboyan-2024"
+    },
+    {
+      "date": "2024-09-28",
+      "name": {
+        "id": "Fundraising Lions Club Jakarta Puri Indah",
+        "en": "Lions Club Jakarta Puri Indah Fundraising"
+      },
+      "id": "lions-club-puri-indah-2024"
+    },
+    {
+      "date": "2024-11-02",
+      "name": "From One Coin to the World",
+      "id": "one-coin-world-2024"
+    },
+    {
+      "date": "2024-11-18",
+      "endDate": "2024-11-21",
+      "name": {
+        "id": "Bimtek Dinas PPKUKM DKI Jakarta di Rusun Jatinegara",
+        "en": "Dinas PPKUKM DKI Jakarta Training at Rusun Jatinegara"
+      },
+      "id": "rusun-jatinegara-2024"
+    },
+    {
+      "date": "2024-11-25",
+      "endDate": "2024-11-29",
+      "name": {
+        "id": "Bimtek Dinas PPKUKM DKI Jakarta di Rusun Penjaringan",
+        "en": "Dinas PPKUKM DKI Jakarta Training at Rusun Penjaringan"
+      },
+      "id": "rusun-penjaringan-2024"
+    },
+    {
+      "date": "2024-12-02",
+      "endDate": "2024-12-05",
+      "name": {
+        "id": "Bimtek Dinas PPKUKM DKI Jakarta di Rusun Cakung Barat",
+        "en": "Dinas PPKUKM DKI Jakarta Training at Rusun Cakung Barat"
+      },
+      "id": "rusun-cakung-barat-2024"
+    },
+    {
+      "date": "2024-12-09",
+      "endDate": "2024-12-12",
+      "name": {
+        "id": "Bimtek Dinas PPKUKM DKI Jakarta di Rusun Marunda",
+        "en": "Dinas PPKUKM DKI Jakarta Training at Rusun Marunda"
+      },
+      "id": "rusun-marunda-2024"
+    },
+    {
+      "date": "2025-07-12",
+      "name": {
+        "id": "Sabuk Gereja Santo Agustinus, Paroki Halim",
+        "en": "Sabuk Gereja Santo Agustinus, Halim Parish"
+      },
+      "id": "santo-agustinus-halim-2025"
+    },
+    {
+      "date": "2025-07-19",
+      "name": {
+        "id": "WK Lucia, Paroki Kalideres",
+        "en": "WK Lucia, Kalideres Parish"
+      },
+      "id": "wk-lucia-2025"
+    },
+    {
+      "date": "2025-08-10",
+      "name": {
+        "id": "Anak-anak Manggarai bersama komunitas Tebar Baik",
+        "en": "Children from Manggarai with Komunitas Tebar Baik"
+      },
+      "id": "manggarai-tebar-baik-2025"
+    },
+    {
+      "date": "2025-09-27",
+      "name": {
+        "id": "WK Bernadette, Paroki Kosambi Baru",
+        "en": "WK Bernadette, Kosambi Baru Parish"
+      },
+      "id": "wk-bernadette-2025"
+    },
+    {
+      "date": "2025-11-08",
+      "name": "Alumni Santa Ursula IPA X Angkatan ke-80",
+      "id": "santa-ursula-alumni-2025"
+    },
+    {
+      "date": "2025-12-17",
+      "name": {
+        "id": "WK Ranting Aries 1, Paroki Meruya",
+        "en": "WK Ranting Aries 1, Meruya Parish"
+      },
+      "photoSlug": "wk-ranting-aries-paroki-meruya",
+      "id": "wk-ranting-aries-2025"
+    },
+    {
+      "date": "2026-04-18",
+      "name": {
+        "id": "Fundraising Leo Club Penabur Intercultural School Tanjung Duren",
+        "en": "Leo Club Penabur Intercultural School Tanjung Duren Fundraising"
+      },
+      "id": "leo-penabur-2026"
+    },
+    {
+      "date": "2026-05-09",
+      "name": {
+        "id": "Seksi PSE Dekenat Selatan di Gereja Santo Stefanus, Paroki Cilandak",
+        "en": "Seksi PSE Dekenat Selatan at Santo Stefanus Church, Cilandak Parish"
+      },
+      "id": "pse-cilandak-2026"
+    },
+    {
+      "date": "2026-11-14",
+      "name": {
+        "id": "Paroki Danau Sunter",
+        "en": "Danau Sunter Parish"
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "name": {
+        "id": "Komunitas Yoga Citra Raya",
+        "en": "Citra Raya Yoga Community"
+      }
+    }
+  ]
+}

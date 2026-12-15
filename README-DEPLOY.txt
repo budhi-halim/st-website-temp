@@ -40,3 +40,22 @@ Its edge foliage enters from outside the viewport, settles into a gentle
 continuous sway, and stops when loading finishes. The prepared page is revealed
 with a 1.4-second fade (a short opacity-only fade for reduced motion).
 Loader failures retain retry/basic-view recovery. No build step is required.
+
+Editing the lists
+Open data/activities.json to add a workshop or event. Append an object inside
+"workshops" or "events", separated from the preceding object by a comma.
+
+  {"date":"2026-12-13","name":"Komunitas Yoga Citra Raya"}
+
+For a translated name use a pair such as
+  "name":{"id":"Paroki Danau Sunter","en":"Danau Sunter Parish"}
+
+Dates use YYYY-MM-DD. Add "endDate" for a range. The site sorts entries and
+handles both languages, search and counts automatically. No ID is required.
+For a photo, upload it under assets/photos and add "photo":"assets/photos/example.webp".
+Include "featured":true to show the photo in the chapter as well as the archive.
+
+Edit data/products.json for the product catalogue. Copy an entry and give it
+a unique id, an existing group, a name, description, and photo path or photoSlug.
+Update the variants on tempe-chips to change both flavour lists. The HTML cards
+are a fallback for basic viewing. Normal updates only need the JSON files.

@@ -66,3 +66,9 @@ html.booting .scene-loader[data-loader-motion=paused] .loader-inner {
   /* A short opacity-only handoff remains visible without spatial movement. */
   html.booting .scene-loader { transition-duration: var(--loader-reveal-duration,320ms); }
 }
+
+html[lang|="id"] .loader-eyebrow {
+  text-transform: none;
+  letter-spacing: .06em;
+  text-wrap: balance;
+}

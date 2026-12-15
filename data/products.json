@@ -1,0 +1,449 @@
+{
+  "groups": [
+    {
+      "id": "soy",
+      "name": {
+        "id": "Tempe Kedelai",
+        "en": "Soybean Tempeh"
+      },
+      "description": {
+        "id": "Pilihan kemasan papan besar, papan sedang, bulat, dan paket mendoan. Tersedia pilihan kedelai GMO dan non-GMO.",
+        "en": "Available in large and medium blocks, round packs, and mendoan packs. GMO and non-GMO soybean choices are offered."
+      },
+      "sourcePages": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "non-soy",
+      "name": {
+        "id": "Tempe Non-Kedelai",
+        "en": "Tempeh Beyond Soy"
+      },
+      "description": {
+        "id": "Tempe Full Almond.",
+        "en": "Full Almond tempeh."
+      },
+      "sourcePage": 7
+    },
+    {
+      "id": "mixed",
+      "name": {
+        "id": "Tempe Mix",
+        "en": "Tempeh Blends"
+      },
+      "description": {
+        "id": "Paduan kedelai dengan almond, tolo dan wijen, green pea, azuki dan wijen, atau quinoa.",
+        "en": "Soybeans combined with almonds, red cowpeas and sesame, green peas, azuki beans and sesame, or quinoa."
+      },
+      "sourcePage": 7
+    },
+    {
+      "id": "chips",
+      "name": {
+        "id": "Keripik Tempe",
+        "en": "Tempeh Chips"
+      },
+      "description": {
+        "id": "Tempe diiris tipis, dibumbui, kemudian digoreng dengan minyak nabati.",
+        "en": "Tempeh is thinly sliced, seasoned, and fried in vegetable oil."
+      },
+      "sourcePages": [
+        9,
+        10
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "soy-large",
+      "name": {
+        "id": "Tempe Kedelai Papan Besar",
+        "en": "Soybean Tempeh · Large Block"
+      },
+      "description": {
+        "id": "Tempe kedelai dalam kemasan papan besar.",
+        "en": "Soybean tempeh in a large block."
+      },
+      "group": "soy",
+      "variants": [],
+      "photoSlug": "tempe-papan-besar",
+      "sourcePage": 6
+    },
+    {
+      "id": "soy-medium",
+      "name": {
+        "id": "Tempe Kedelai Papan Sedang",
+        "en": "Soybean Tempeh · Medium Block"
+      },
+      "description": {
+        "id": "Tempe kedelai dalam kemasan papan sedang.",
+        "en": "Soybean tempeh in a medium block."
+      },
+      "group": "soy",
+      "variants": [],
+      "photoSlug": "tempe-papan-sedang",
+      "sourcePage": 6
+    },
+    {
+      "id": "soy-round",
+      "name": {
+        "id": "Tempe Kedelai Bulat",
+        "en": "Soybean Tempeh · Round"
+      },
+      "description": {
+        "id": "Tempe kedelai dalam kemasan bulat.",
+        "en": "Soybean tempeh in a round pack."
+      },
+      "group": "soy",
+      "variants": [],
+      "photoSlug": "tempe-papan-bulat",
+      "sourcePage": 6
+    },
+    {
+      "id": "mendoan",
+      "name": {
+        "id": "Paket Mendoan",
+        "en": "Mendoan Pack"
+      },
+      "description": {
+        "id": "Pilihan paket mendoan dari tempe kedelai Sweet Times.",
+        "en": "A mendoan pack made with Sweet Times soybean tempeh."
+      },
+      "group": "soy",
+      "variants": [],
+      "photoSlug": "tempe-mendoan",
+      "sourcePage": 6
+    },
+    {
+      "id": "full-almond",
+      "name": {
+        "id": "Full Almond",
+        "en": "Full Almond"
+      },
+      "description": {
+        "id": "Varian tempe berbahan almond, tanpa kedelai.",
+        "en": "A tempeh variety made with almonds rather than soybeans."
+      },
+      "group": "non-soy",
+      "variants": [
+        {
+          "id": "large-block",
+          "name": {
+            "id": "Papan Besar",
+            "en": "Large Block"
+          }
+        },
+        {
+          "id": "medium-block",
+          "name": {
+            "id": "Papan Sedang",
+            "en": "Medium Block"
+          }
+        },
+        {
+          "id": "small-block",
+          "name": {
+            "id": "Papan Kecil",
+            "en": "Small Block"
+          }
+        }
+      ],
+      "photoSlug": "tempe-almond-full",
+      "sourcePage": 7
+    },
+    {
+      "id": "soy-almond",
+      "name": {
+        "id": "Kedelai Mix Almond",
+        "en": "Soybean & Almond"
+      },
+      "description": {
+        "id": "Paduan kedelai dan almond.",
+        "en": "A combination of soybeans and almonds."
+      },
+      "group": "mixed",
+      "variants": [
+        {
+          "id": "large-block",
+          "name": {
+            "id": "Papan Besar",
+            "en": "Large Block"
+          }
+        },
+        {
+          "id": "medium-block",
+          "name": {
+            "id": "Papan Sedang",
+            "en": "Medium Block"
+          }
+        },
+        {
+          "id": "small-block",
+          "name": {
+            "id": "Papan Kecil",
+            "en": "Small Block"
+          }
+        }
+      ],
+      "photoSlug": "tempe-almond-mix",
+      "sourcePage": 7
+    },
+    {
+      "id": "soy-tolo-sesame",
+      "name": {
+        "id": "Kedelai Mix Tolo Wijen",
+        "en": "Soybean, Red Cowpea & Sesame"
+      },
+      "description": {
+        "id": "Paduan kedelai, kacang tolo, dan wijen.",
+        "en": "A combination of soybeans, red cowpeas, and sesame."
+      },
+      "group": "mixed",
+      "variants": [
+        {
+          "id": "large-block",
+          "name": {
+            "id": "Papan Besar",
+            "en": "Large Block"
+          }
+        },
+        {
+          "id": "medium-block",
+          "name": {
+            "id": "Papan Sedang",
+            "en": "Medium Block"
+          }
+        },
+        {
+          "id": "small-block",
+          "name": {
+            "id": "Papan Kecil",
+            "en": "Small Block"
+          }
+        }
+      ],
+      "photoSlug": "tempe-tolo-mix",
+      "sourcePage": 7
+    },
+    {
+      "id": "soy-green-pea",
+      "name": {
+        "id": "Kedelai Mix Green Pea",
+        "en": "Soybean & Green Pea"
+      },
+      "description": {
+        "id": "Paduan kedelai dan green pea.",
+        "en": "A combination of soybeans and green peas."
+      },
+      "group": "mixed",
+      "variants": [
+        {
+          "id": "large-block",
+          "name": {
+            "id": "Papan Besar",
+            "en": "Large Block"
+          }
+        },
+        {
+          "id": "medium-block",
+          "name": {
+            "id": "Papan Sedang",
+            "en": "Medium Block"
+          }
+        },
+        {
+          "id": "small-block",
+          "name": {
+            "id": "Papan Kecil",
+            "en": "Small Block"
+          }
+        }
+      ],
+      "photoSlug": "tempe-green-pea-mix",
+      "sourcePage": 7
+    },
+    {
+      "id": "soy-azuki-sesame",
+      "name": {
+        "id": "Kedelai Mix Azuki Wijen",
+        "en": "Soybean, Azuki & Sesame"
+      },
+      "description": {
+        "id": "Paduan kedelai, kacang azuki, dan wijen.",
+        "en": "A combination of soybeans, azuki beans, and sesame."
+      },
+      "group": "mixed",
+      "variants": [
+        {
+          "id": "large-block",
+          "name": {
+            "id": "Papan Besar",
+            "en": "Large Block"
+          }
+        },
+        {
+          "id": "medium-block",
+          "name": {
+            "id": "Papan Sedang",
+            "en": "Medium Block"
+          }
+        },
+        {
+          "id": "small-block",
+          "name": {
+            "id": "Papan Kecil",
+            "en": "Small Block"
+          }
+        }
+      ],
+      "photoSlug": "tempe-azuki-mix",
+      "sourcePage": 7
+    },
+    {
+      "id": "soy-quinoa",
+      "name": {
+        "id": "Kedelai Mix Quinoa",
+        "en": "Soybean & Quinoa"
+      },
+      "description": {
+        "id": "Paduan kedelai dan quinoa.",
+        "en": "A combination of soybeans and quinoa."
+      },
+      "group": "mixed",
+      "variants": [
+        {
+          "id": "large-block",
+          "name": {
+            "id": "Papan Besar",
+            "en": "Large Block"
+          }
+        },
+        {
+          "id": "medium-block",
+          "name": {
+            "id": "Papan Sedang",
+            "en": "Medium Block"
+          }
+        },
+        {
+          "id": "small-block",
+          "name": {
+            "id": "Papan Kecil",
+            "en": "Small Block"
+          }
+        }
+      ],
+      "photoSlug": "tempe-quinoa",
+      "sourcePage": 7
+    },
+    {
+      "id": "non-gmo",
+      "name": {
+        "id": "Tempe Kedelai Non-GMO",
+        "en": "Non-GMO Soybean Tempeh"
+      },
+      "description": {
+        "id": "Pilihan kedelai non-GMO, diproses secara higienis.",
+        "en": "A non-GMO soybean choice, hygienically prepared."
+      },
+      "group": "soy",
+      "variants": [],
+      "photoSlug": "tempe-non-gmo",
+      "sourcePage": 8
+    },
+    {
+      "id": "tempe-chips",
+      "name": {
+        "id": "Keripik Tempe",
+        "en": "Tempeh Chips"
+      },
+      "description": {
+        "id": "Irisan tempe tipis yang dibumbui dan digoreng dengan minyak nabati.",
+        "en": "Thinly sliced tempeh, seasoned and fried in vegetable oil."
+      },
+      "group": "chips",
+      "variants": [
+        {
+          "id": "kaffir-lime-leaf",
+          "name": {
+            "id": "Daun Jeruk Purut",
+            "en": "Kaffir Lime Leaf"
+          },
+          "veganLabel": false,
+          "sourcePage": 10
+        },
+        {
+          "id": "balado",
+          "name": {
+            "id": "Balado",
+            "en": "Balado"
+          },
+          "veganLabel": false,
+          "sourcePage": 10
+        },
+        {
+          "id": "sagu-original",
+          "name": {
+            "id": "Sagu Original",
+            "en": "Sago Original"
+          },
+          "veganLabel": false,
+          "sourcePage": 10
+        },
+        {
+          "id": "sagu-smoky-bbq",
+          "name": {
+            "id": "Sagu Smoky BBQ",
+            "en": "Sago Smoky BBQ"
+          },
+          "veganLabel": false,
+          "sourcePage": 10
+        },
+        {
+          "id": "sagu-spicy-rendang",
+          "name": {
+            "id": "Sagu Spicy Rendang",
+            "en": "Sago Spicy Rendang"
+          },
+          "veganLabel": false,
+          "sourcePage": 10
+        },
+        {
+          "id": "sagu-savory-cheese",
+          "name": {
+            "id": "Sagu Savory Cheese",
+            "en": "Sago Savory Cheese"
+          },
+          "veganLabel": false,
+          "sourcePage": 10
+        },
+        {
+          "id": "sagu-original-vegan",
+          "name": {
+            "id": "Sagu Original (Vegan)",
+            "en": "Sago Original (Vegan)"
+          },
+          "veganLabel": true,
+          "sourcePage": 10
+        },
+        {
+          "id": "sagu-balado-vegan",
+          "name": {
+            "id": "Sagu Balado (Vegan)",
+            "en": "Sago Balado (Vegan)"
+          },
+          "veganLabel": true,
+          "sourcePage": 10
+        }
+      ],
+      "photoSlug": "tempe-chips-complete",
+      "sourcePage": 9,
+      "sourcePages": [
+        9,
+        10
+      ]
+    }
+  ]
+}

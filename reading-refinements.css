@@ -5,3 +5,36 @@
    or perpetual shimmer. Existing media readiness/failure states own visibility. */.product-dialog-image,.gallery-dialog figure{position:relative}.media-loading{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:12px;margin:0;padding:24px;text-align:center;font-size:.875rem;line-height:1.6;color:var(--muted);pointer-events:none}.media-loading .icon{width:28px;height:28px;color:var(--accent)}:is(.product-dialog-image,.gallery-dialog figure):has(img[data-media-state=loading])>.media-loading{display:flex}.gallery-dialog figure:has(img[data-media-state=loading]){display:flex;flex-direction:column;justify-content:flex-end}.gallery-dialog .media-loading{bottom:64px}@media(max-width:700px){:root{scroll-padding-block:var(--dynamic-scroll-padding,112px) 82px}.catalogue-controls{gap:12px 18px;margin-bottom:28px}.catalogue-status{padding:7px 12px}body[data-variant=landscape] .product-caption h3{font-size:.9rem;line-height:1.5}body[data-variant=landscape] .product-dialog-image{height:min(280px,32dvh);min-height:0}body[data-variant=landscape] .product-dialog-copy{padding:26px 24px 32px}body[data-variant=landscape] .product-dialog-copy h2{font-size:clamp(1.9rem,6vw,2.4rem);line-height:1.12}body[data-variant=landscape] .archive-dialog{padding:22px 20px 18px}.archive-categories{max-width:none;margin-bottom:12px}}/* The native dialog owns its stationary close control; only its inner region
    scrolls. This keeps Escape/focus behavior native and preserves the artwork. */html body[data-variant=landscape] :is(.product-dialog,.gallery-dialog,.mobile-menu,.archive-dialog){overflow:hidden}html body[data-variant=landscape] :is(.product-dialog,.gallery-dialog,.archive-dialog)[open]{display:block}.dialog-scroll-region{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:72px 20px}.dialog-scroll-region:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}html body[data-variant=landscape] .product-dialog>.dialog-scroll-region{display:grid;grid-template-columns:1.05fr 1fr;max-height:inherit}html body[data-variant=landscape] .gallery-dialog>.dialog-scroll-region{max-height:calc(92dvh - 24px)}html body[data-variant=landscape] .mobile-menu{padding:0}html body[data-variant=landscape] .mobile-menu>.dialog-scroll-region{height:100%;max-height:100dvh;padding:90px 35px 40px}html body[data-variant=landscape] .archive-dialog,html body[data-variant=landscape] .archive-dialog[open]{padding:0}html body[data-variant=landscape] .archive-dialog>.dialog-scroll-region{display:flex;flex-direction:column;height:100%;max-height:inherit;padding:30px 35px;container-type:inline-size;container-name:archive-body}@container archive-body (max-width:16rem){.archive-dialog .archive-categories{grid-template-columns:minmax(0,1fr);max-width:100%}}html body[data-variant=landscape] .archive-heading{padding-inline-end:60px}html body[data-variant=landscape] .archive-dialog>.dialog-close{top:30px;right:35px}html body[data-variant=landscape] .archive-list{min-height:min(8rem,40dvh)}/* Mobile keyboards can resize only the visual viewport. Constrain the archive
    to that visible area without changing normal or pinch-zoomed layouts. */html body[data-variant=landscape][data-viewport-constrained=true] .archive-dialog[open]{top:calc(var(--dialog-viewport-top,0px) + 12px);bottom:auto;margin-block:0;height:calc(var(--dialog-viewport-height) - 24px);max-height:calc(var(--dialog-viewport-height) - 24px)}@media(max-width:700px){html body[data-variant=landscape] .product-dialog>.dialog-scroll-region{display:block}html body[data-variant=landscape] .gallery-dialog>.dialog-scroll-region{max-height:calc(92dvh - 16px)}html body[data-variant=landscape] .mobile-menu>.dialog-scroll-region{padding:75px 28px 35px}html body[data-variant=landscape] .archive-dialog>.dialog-scroll-region{padding:22px 20px 18px}html body[data-variant=landscape] .archive-dialog>.dialog-close{top:22px;right:20px}}@media(max-height:540px){html body[data-variant=landscape] .archive-dialog>.dialog-scroll-region{padding-block:15px}html body[data-variant=landscape] .archive-dialog>.dialog-close{top:15px}}@media(max-width:480px){body[data-variant=landscape] .archive-item{grid-template-columns:minmax(0,1fr);gap:5px;padding-block:16px}.archive-date{padding-top:0}}@media(max-height:540px){.product-dialog-image img{object-fit:contain}body[data-variant=landscape] .archive-dialog[open]{height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);padding-block:15px}body[data-variant=landscape] .archive-heading .eyebrow{display:none}body[data-variant=landscape] .archive-heading h2{font-size:1.6rem;margin-bottom:12px}.archive-categories{margin-bottom:10px}.archive-count{margin-top:8px}}
+
+/* Keep the full square pack lineup visible at both catalogue breakpoints. */
+body[data-variant=landscape] .chips-feature .chips-photo {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  background: var(--paper);
+}
+body[data-variant=landscape] .chips-photo picture {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+body[data-variant=landscape] .chips-photo img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+@media (min-width: 901px) {
+  body[data-variant=landscape] .chips-feature .chips-copy {
+    padding-block: clamp(1.5rem, 2.1vw, 2.8rem);
+  }
+}
+.product-dialog-image:has(img[src*="tempe-chips-"]) img {
+  object-fit: contain;
+}
+.chips-shops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+}
