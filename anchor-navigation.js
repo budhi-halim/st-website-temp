@@ -1,11 +1,36 @@
-function smallViewportHeight() {
-  if (!window.CSS?.supports('height', '100svh')) return window.innerHeight;
+// Measure once per layout, then animate only the prepared content layer.
+const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
+let navigation = null;
+
+export function navigationScrollPosition() {
+  return navigation?.scroll ?? window.scrollY;
+}
+
+// Foliage and chapter geometry use actual visual displacement, not the
+// virtual scrollbar distance. Cache inherited panel offsets for each jump.
+export function navigationOffset(element) {
+  const state = navigation;
+  if (!state || !element || !state.layer.contains(element)) return 0;
+  let shift = state.resolved.get(element);
+  if (shift === undefined) {
+    shift = 0;
+    for (let node = element; node && node !== state.layer; node = node.parentElement) {
+      shift += state.offsets.get(node) || 0;
+    }
+    state.resolved.set(element, shift);
+  }
+  return shift + state.layerOffset;
+}
+
+function viewportUnit() {
+  if (!window.CSS?.supports('height', '100svmin')) return Math.min(window.innerWidth, window.innerHeight);
   const probe = document.createElement('div');
-  probe.style.cssText = 'position:fixed;inset:0 auto auto 0;visibility:hidden;height:100svh;pointer-events:none';
+  probe.style.cssText = 'position:fixed;inset:0 auto auto 0;visibility:hidden;height:100svmin;pointer-events:none';
   document.body.append(probe);
-  const height = probe.getBoundingClientRect().height;
+  const unit = probe.getBoundingClientRect().height;
   probe.remove();
-  return height || window.innerHeight;
+  return unit || Math.min(window.innerWidth, window.innerHeight);
 }
 
 function focusTarget(target) {
@@ -20,22 +45,10 @@ function destination(target) {
   const root = document.documentElement;
   const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
   const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-  const top = window.scrollY + target.getBoundingClientRect().top - padding - margin;
-  return Math.max(0, Math.min(root.scrollHeight - window.innerHeight, top));
+  const top = window.scrollY + target.getBoundingClientRect().top - navigationOffset(target) - padding - margin;
+  return clamp(top, 0, Math.max(0, root.scrollHeight - window.innerHeight));
 }
 
-const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
-const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
-
-// The foliage integrator uses the same displacement as the rendered branches.
-// Feeding it the full document speed would kick the leaves during long jumps.
-const offsets = new WeakMap();
-export function navigationOffset(element) {
-  return offsets.get(element) || 0;
-}
-
-// Prepare incoming panels while they are offscreen. An observer-driven
-// entrance starting after a slow frame would otherwise leave a hole in the scroll.
 function preparePanels(elements) {
   const saved = elements.map(el => [el, el.style.transitionProperty]);
   for (const el of elements) {
@@ -47,19 +60,11 @@ function preparePanels(elements) {
   };
 }
 
-// Use whole cards, rows and text panels as the possible edges of a shortcut.
-// The two ends should meet in the ordinary space between panels, away from
-// both the initial and the final viewport. Nothing gets cloned or reparented.
-function planShortcut(main, from, to, svh) {
-  const distance = Math.abs(to - from);
-  if (!main || distance <= 2.5 * svh || !('translate' in main.style)) return null;
-  const low = Math.min(from, to);
-  const high = Math.max(from, to);
-  const height = window.innerHeight;
-  const margin = Math.min(32, .04 * height);
+function measureLayout(layer) {
+  const unit = viewportUnit();
+  const scroll = window.scrollY;
   const panels = [];
   const foliage = [];
-
   function measure(element) {
     if (element.matches('.section-shell:not(.reveal), .product-grid, .activity-grid, .quality-grid')) {
       for (const child of element.children) measure(child);
@@ -67,31 +72,36 @@ function planShortcut(main, from, to, svh) {
     }
     const box = element.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    // Exclude temporary entrance animations when measuring the gaps.
-    let top = box.top + from;
+    let top = box.top + scroll;
     if (element.matches('.reveal')) {
       top = 0;
       for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
     }
-    const bottom = top + box.height;
-    if (bottom < low - margin || top > high + height + margin) return;
     const group = element.matches('.scene-branch') ? foliage : panels;
-    group.push({element, top, bottom});
+    group.push({element, top, bottom: top + box.height});
   }
-  for (const section of main.children) {
+  if (layer) for (const section of layer.children) {
     for (const element of section.children) measure(element);
   }
-
-  // Coalesce side-by-side cards. Never take out half of a grid row.
   const rows = [];
   for (const item of panels.sort((a, b) => a.top - b.top)) {
     const last = rows.at(-1);
     if (last && item.top < last.bottom) last.bottom = Math.max(last.bottom, item.bottom);
     else rows.push({top: item.top, bottom: item.bottom});
   }
-  // Vary the whitespace slightly to favour a two-to-two-and-a-half screen
-  // journey. Leave enough room for the panel shadows, even on narrow screens.
-  const target = 2.25 * svh;
+  return {unit, panels, foliage, rows};
+}
+
+// The previous whole-row shortcut is retained. Only the unit changes:
+// the smaller stable viewport dimension makes portrait journeys shorter.
+function chooseShortcut(layout, from, to, height) {
+  const {unit, rows: allRows} = layout;
+  const distance = Math.abs(to - from);
+  if (distance <= 2.5 * unit) return null;
+  const low = Math.min(from, to), high = Math.max(from, to);
+  const margin = Math.min(32, .04 * height);
+  const rows = allRows.filter(row => row.bottom >= low - margin && row.top <= high + height + margin);
+  const target = 2.25 * unit;
   let best;
   for (let i = 1; i < rows.length - 1; ++i) {
     if (rows[i].top < low + height + margin) continue;
@@ -99,79 +109,100 @@ function planShortcut(main, from, to, svh) {
     for (let j = i + 1; j < rows.length; ++j) {
       if (rows[j - 1].bottom > high - margin) break;
       const after = Math.min(rows[j].top, high);
-      const space = clamp(after - before - (distance - target), .065 * svh, .25 * svh);
+      const space = clamp(after - before - (distance - target), .065 * unit, .25 * unit);
       const removed = Math.round(after - before - space);
       const travel = distance - removed;
-      if (removed < .2 * svh || travel < 1.65 * svh) continue;
+      if (removed < .2 * unit || travel < Math.max(1.65 * unit, .65 * height)) continue;
       const center = before + space / 2 - low - height / 2;
       const score = Math.abs(travel - target) + .15 * Math.abs(center - travel / 2);
-      if (!best || score < best.score) {
-        best = {start: rows[i].top, end: rows[j].top, removed, travel, center, score};
-      }
+      if (!best || score < best.score) best = {start: rows[i].top, end: rows[j].top, removed, travel, center, score};
     }
   }
-  if (!best) return null;
+  return best ? {...best, low, high, height, margin} : null;
+}
 
-  const {start, end, removed, travel, center} = best;
-  const upper = [];
-  const lower = [];
-  const hidden = [];
-  const reveal = [];
-  for (const item of [...panels, ...foliage]) {
-    const {element, top, bottom} = item;
+function stageShortcut(layer, layout, from, to) {
+  if (!layer || !('translate' in layer.style)) return null;
+  const plan = chooseShortcut(layout, from, to, window.innerHeight);
+  if (!plan) return null;
+  const {start, end, removed, travel, center, low, high, height, margin} = plan;
+  const forward = to > from;
+  const upperShift = forward ? 0 : removed;
+  const lowerShift = forward ? -removed : 0;
+  const state = {layer, offsets: new WeakMap(), resolved: new WeakMap(), layerOffset: 0, scroll: from};
+  const saved = [], reveal = [];
+  for (const {element, top, bottom} of [...layout.panels, ...layout.foliage]) {
+    if (bottom < low - margin || top > high + height + margin) continue;
     const middle = (top + bottom) / 2;
-    if (middle < start || top < low + height + margin) upper.push(element);
-    else if (middle >= end || bottom > high - margin) lower.push(element);
-    else {
-      hidden.push(element);
+    const upper = middle < start || top < low + height + margin;
+    const lower = !upper && (middle >= end || bottom > high - margin);
+    saved.push([element, element.style.translate, element.style.visibility]);
+    if (!upper && !lower) {
+      // Keep skipped panels out of intersection observers and paint.
+      element.style.translate = '150vw 0';
+      element.style.visibility = 'hidden';
       continue;
     }
+    const shift = upper ? upperShift : lowerShift;
+    if (shift) element.style.translate = '0 ' + shift + 'px';
+    state.offsets.set(element, shift);
     if (element.matches('.reveal:not(.is-visible)')) reveal.push(element);
   }
-
-  // Advance the real page position (including its scrollbar) smoothly. Offset
-  // the two sets of panels by the same amount so only the short path is seen.
-  // Their relative separation stays constant throughout the movement.
-  const saved = [...upper, ...lower, ...hidden].map(el => [el, el.style.translate]);
-  // Keep skipped panels out of intersection observers until normal scrolling resumes.
-  for (const el of hidden) el.style.translate = '150vw 0';
   const restorePanels = preparePanels(reveal);
-  let resume = from;
-  let lastOffset;
-  let lastScroll = from;
-  function place(elements, offset) {
-    const value = offset ? '0 ' + offset + 'px' : '';
-    for (const element of elements) {
-      element.style.translate = value;
-      offsets.set(element, offset);
-    }
+  const willChange = layer.style.willChange;
+  const transform = layer.style.transform;
+  layer.style.willChange = 'transform';
+  let animation = null, resume = from;
+  const displacement = (forward ? -1 : 1) * travel;
+  navigation = state;
+  function notify(name) {
+    document.dispatchEvent(new CustomEvent(name, {detail: {scroll: state.scroll}}));
   }
+  notify('st:anchor-start');
   return {
     travel,
-    position(progress) {
-      const visible = travel * (from < to ? progress : 1 - progress);
-      // Use the same easing for the page indicator and for the apparent scroll.
-      const offset = Math.round(removed * visible / travel);
-      if (lastOffset !== offset) {
-        place(upper, offset);
-        place(lower, offset - removed);
-        lastOffset = offset;
+    prepare(duration) {
+      if (!layer.animate) return;
+      try {
+        animation = layer.animate([
+          {transform: 'translate3d(0,0,0)'},
+          {transform: 'translate3d(0,' + displacement + 'px,0)'}
+        ], {duration, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'both'});
+        animation.pause();
+        animation.currentTime = 0;
+      } catch {
+        animation?.cancel();
+        animation = null;
       }
+    },
+    play() { animation?.play(); },
+    position(t) {
+      const timing = animation?.effect?.getComputedTiming();
+      const progress = timing && typeof timing.progress === 'number' ? clamp(timing.progress, 0, 1) : ease(t);
+      state.layerOffset = displacement * progress;
+      if (!animation) layer.style.transform = 'translate3d(0,' + state.layerOffset + 'px,0)';
+      state.scroll = from + (to - from) * progress;
+      const visible = travel * (forward ? progress : 1 - progress);
       resume = low + visible + (visible >= center ? removed : 0);
-      lastScroll = low + visible + offset;
-      return lastScroll;
+      notify('st:anchor-progress');
+      return animation ? animation.playState === 'finished' : t >= 1;
     },
     restore(interrupted) {
-      restorePanels();
-      for (const [el, translate] of saved) {
+      const unchanged = Math.abs(window.scrollY - from) <= 1;
+      animation?.cancel();
+      layer.style.transform = transform;
+      layer.style.willChange = willChange;
+      for (const [el, translate, visibility] of saved) {
         el.style.translate = translate;
-        offsets.delete(el);
+        el.style.visibility = visibility;
       }
-      // An interruption keeps the panel nearest the centre of the viewport
-      // in place. Respect native history or manual scrolling that already moved it.
-      if (interrupted && Math.abs(window.scrollY - lastScroll) <= 1 && Math.abs(lastScroll - resume) > 1) {
-        window.scrollTo({top: resume, behavior: 'instant'});
-      }
+      restorePanels();
+      navigation = null;
+      // The layer and real document swap positions within the same task.
+      // Manual/native movement takes precedence over an interrupted shortcut.
+      if (!interrupted || unchanged) window.scrollTo({top: interrupted ? resume : to, behavior: 'instant'});
+      state.scroll = window.scrollY;
+      notify('st:anchor-end');
     },
   };
 }
@@ -179,25 +210,45 @@ function planShortcut(main, from, to, svh) {
 export function createAnchorNavigator({getMotion = () => true} = {}) {
   const root = document.documentElement;
   const content = document.getElementById('main');
+  const layer = content?.querySelector(':scope > [data-navigation-world]');
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
-  let active = null;
-  let frame = 0;
-  let dirty = false;
-  const resize = () => { dirty = true; };
-  const observer = window.ResizeObserver && new ResizeObserver(resize);
+  const options = {passive: true, signal: listeners.signal};
+  let active = null, frame = 0, dirty = false, cache = null, idle = 0, destroyed = false;
+  const requestIdle = window.requestIdleCallback?.bind(window) || (fn => window.setTimeout(fn, 80));
+  const cancelIdle = window.cancelIdleCallback?.bind(window) || window.clearTimeout.bind(window);
+  function schedule() {
+    if (destroyed || active || idle || cache) return;
+    idle = requestIdle(() => {
+      idle = 0;
+      if (!active && !destroyed && !document.hidden) cache = measureLayout(layer);
+    }, {timeout: 500});
+  }
+  function invalidate() {
+    cache = null;
+    dirty = true;
+    schedule();
+  }
+  const observer = window.ResizeObserver && new ResizeObserver(invalidate);
+  for (const element of [content, ...Array.from(layer?.children || [])]) if (element) observer?.observe(element);
+  const mutations = layer && window.MutationObserver && new MutationObserver(records => {
+    if (records.some(record => record.type === 'attributes' ||
+      [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1))) invalidate();
+  });
+  mutations?.observe(layer, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
 
   function cancel() {
     if (!active) return;
-    cancelAnimationFrame(frame);
-    observer?.disconnect();
-    root.style.scrollBehavior = active.behavior;
-    active.restorePanels();
-    active.shortcut?.restore(!active.finished);
+    const state = active;
     active = null;
+    cancelAnimationFrame(frame);
+    state.restorePanels();
+    state.shortcut?.restore(!state.finished);
+    root.style.scrollBehavior = state.behavior;
+    root.style.overflowAnchor = state.overflowAnchor;
+    schedule();
   }
-
-  const options = {passive: true, signal: listeners.signal};
+  function resize() { cancel(); invalidate(); }
   for (const name of ['wheel', 'pointerdown', 'touchstart', 'popstate', 'hashchange', 'pagehide']) {
     window.addEventListener(name, cancel, options);
   }
@@ -205,8 +256,13 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
   window.addEventListener('keydown', event => {
     if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab', 'Escape'].includes(event.key)) cancel();
   }, options);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); }, options);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); else schedule(); }, options);
+  document.addEventListener('st:language', resize, options);
+  document.addEventListener('st:ready', invalidate, options);
+  document.addEventListener('st:scene-visible', invalidate, options);
   reduced?.addEventListener?.('change', cancel, options);
+  document.fonts?.ready?.then(() => { if (!destroyed) invalidate(); });
+  schedule();
 
   function navigate(target, href) {
     if (!target) return false;
@@ -217,6 +273,7 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
     let to = destination(target);
     const distance = Math.abs(to - from);
     const behavior = root.style.scrollBehavior;
+    const overflowAnchor = root.style.overflowAnchor;
     root.style.scrollBehavior = 'auto';
     if (url.href !== location.href) {
       const detail = {url: url.href};
@@ -224,59 +281,69 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
       try {
         history.pushState(history.state, '', url.href);
         document.dispatchEvent(new CustomEvent('st:navigate', {detail}));
-      } catch { /* Scrolling still works if the browser restricts history changes. */ }
+      } catch { /* History restrictions do not block navigation. */ }
     }
-
     if (!getMotion() || reduced?.matches || distance < 48) {
-      window.scrollTo({top: to, behavior: 'auto'});
+      window.scrollTo({top: to, behavior: 'instant'});
       root.style.scrollBehavior = behavior;
       focusTarget(target);
       return true;
     }
-
-    const svh = smallViewportHeight();
-    const shortcut = planShortcut(content, from, to, svh);
+    if (idle) { cancelIdle(idle); idle = 0; }
+    const layout = cache || (cache = measureLayout(layer));
+    root.style.overflowAnchor = 'none';
+    const shortcut = stageShortcut(layer, layout, from, to);
     const travel = shortcut?.travel ?? distance;
-    // Increase duration gradually past 150svh to keep peak speed comfortable.
-    const duration = Math.min(2100, 650 + 15 * Math.sqrt(travel) + 210 * Math.max(0, travel / svh - 1.5));
+    // Keep acceleration/deceleration, but remove the old 1.5-second plateau.
+    const duration = Math.min(1300, 350 + 10 * Math.sqrt(travel) + 60 * Math.max(0, travel / layout.unit - 2.25));
     const incoming = shortcut ? [] : Array.from(target.querySelectorAll?.('.reveal:not(.is-visible)') || [])
       .filter(el => {
         const box = el.getBoundingClientRect();
         return box.height && box.top + from < to + window.innerHeight + 32 && box.bottom + from > to;
       });
-    const state = {behavior, shortcut, finished: false, restorePanels: preparePanels(incoming)};
+    const state = {behavior, overflowAnchor, shortcut, finished: false, restorePanels: preparePanels(incoming)};
     active = state;
-    const start = performance.now();
-    shortcut?.position(0);
     dirty = false;
-    observer?.observe(document.body);
-    observer?.observe(target);
-
+    shortcut?.prepare(duration);
+    let start = 0;
     function step(now) {
       if (active !== state) return;
       if (document.hidden || !target.isConnected) return cancel();
+      if (shortcut && Math.abs(window.scrollY - from) > 1) return cancel();
+      const t = clamp((now - start) / duration, 0, 1);
+      const finished = shortcut ? shortcut.position(t) : t >= 1;
       if (dirty) {
         dirty = false;
+        // Sample the animated transform before measuring the target.
+        // Otherwise a resize observer may compare two different frames.
         const next = destination(target);
         if (Math.abs(next - to) > 1) return cancel();
         to = next;
       }
-      const t = clamp((now - start) / duration, 0, 1);
-      const progress = ease(t);
-      const top = shortcut ? shortcut.position(progress) : from + (to - from) * progress;
-      window.scrollTo({top: t === 1 ? to : top, behavior: 'instant'});
-      if (t === 1) {
+      if (!shortcut) window.scrollTo({top: finished ? to : from + (to - from) * ease(t), behavior: 'instant'});
+      if (finished) {
         state.finished = true;
         cancel();
         focusTarget(target);
-      } else {
-        frame = requestAnimationFrame(step);
-      }
+      } else frame = requestAnimationFrame(step);
     }
-
-    frame = requestAnimationFrame(step);
+    function begin(now) {
+      if (active !== state) return;
+      start = now;
+      shortcut?.play();
+      step(now);
+    }
+    // One quiet paint before movement allows the compositor to prepare the
+    // incoming layer. No video, clone, per-panel frame loop or fake loading UI.
+    frame = requestAnimationFrame(shortcut ? () => { if (active === state) frame = requestAnimationFrame(begin); } : begin);
     return true;
   }
-
-  return {navigate, cancel, destroy() { cancel(); listeners.abort(); }};
+  return {navigate, cancel, destroy() {
+    destroyed = true;
+    cancel();
+    if (idle) cancelIdle(idle);
+    observer?.disconnect();
+    mutations?.disconnect();
+    listeners.abort();
+  }};
 }

@@ -59,3 +59,11 @@ Edit data/products.json for the product catalogue. Copy an entry and give it
 a unique id, an existing group, a name, description, and photo path or photoSlug.
 Update the variants on tempe-chips to change both flavour lists. The HTML cards
 are a fallback for basic viewing. Normal updates only need the JSON files.
+
+Anchor navigation — 16 December 2026
+Long anchor journeys use a 225svmin target, retaining whole-card skip edges.
+Geometry is cached outside navigation and invalidated by layout changes.
+The prepared content layer animates through Web Animations, with a single
+transform fallback; real scroll commits at completion or interruption.
+The custom scrollbar and chapter UI track virtual progress. No build step
+or diagnostic files are required. Device frame-rate gains remain unverified.
