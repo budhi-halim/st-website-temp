@@ -25,6 +25,156 @@ function destination(target) {
 }
 
 const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
+const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+
+// The foliage integrator uses the same displacement as the rendered branches.
+// Feeding it the full document speed would kick the leaves during long jumps.
+const offsets = new WeakMap();
+export function navigationOffset(element) {
+  return offsets.get(element) || 0;
+}
+
+// Prepare incoming panels while they are offscreen. An observer-driven
+// entrance starting after a slow frame would otherwise leave a hole in the scroll.
+function preparePanels(elements) {
+  const saved = elements.map(el => [el, el.style.transitionProperty]);
+  for (const el of elements) {
+    el.style.transitionProperty = 'none';
+    el.classList.add('is-visible');
+  }
+  return () => {
+    for (const [el, property] of saved) el.style.transitionProperty = property;
+  };
+}
+
+// Use whole cards, rows and text panels as the possible edges of a shortcut.
+// The two ends should meet in the ordinary space between panels, away from
+// both the initial and the final viewport. Nothing gets cloned or reparented.
+function planShortcut(main, from, to, svh) {
+  const distance = Math.abs(to - from);
+  if (!main || distance <= 2.5 * svh || !('translate' in main.style)) return null;
+  const low = Math.min(from, to);
+  const high = Math.max(from, to);
+  const height = window.innerHeight;
+  const margin = Math.min(32, .04 * height);
+  const panels = [];
+  const foliage = [];
+
+  function measure(element) {
+    if (element.matches('.section-shell:not(.reveal), .product-grid, .activity-grid, .quality-grid')) {
+      for (const child of element.children) measure(child);
+      return;
+    }
+    const box = element.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    // Exclude temporary entrance animations when measuring the gaps.
+    let top = box.top + from;
+    if (element.matches('.reveal')) {
+      top = 0;
+      for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
+    }
+    const bottom = top + box.height;
+    if (bottom < low - margin || top > high + height + margin) return;
+    const group = element.matches('.scene-branch') ? foliage : panels;
+    group.push({element, top, bottom});
+  }
+  for (const section of main.children) {
+    for (const element of section.children) measure(element);
+  }
+
+  // Coalesce side-by-side cards. Never take out half of a grid row.
+  const rows = [];
+  for (const item of panels.sort((a, b) => a.top - b.top)) {
+    const last = rows.at(-1);
+    if (last && item.top < last.bottom) last.bottom = Math.max(last.bottom, item.bottom);
+    else rows.push({top: item.top, bottom: item.bottom});
+  }
+  // Vary the whitespace slightly to favour a two-to-two-and-a-half screen
+  // journey. Leave enough room for the panel shadows, even on narrow screens.
+  const target = 2.25 * svh;
+  let best;
+  for (let i = 1; i < rows.length - 1; ++i) {
+    if (rows[i].top < low + height + margin) continue;
+    const before = Math.max(rows[i - 1].bottom, low + height);
+    for (let j = i + 1; j < rows.length; ++j) {
+      if (rows[j - 1].bottom > high - margin) break;
+      const after = Math.min(rows[j].top, high);
+      const space = clamp(after - before - (distance - target), .065 * svh, .25 * svh);
+      const removed = Math.round(after - before - space);
+      const travel = distance - removed;
+      if (removed < .2 * svh || travel < 1.65 * svh) continue;
+      const center = before + space / 2 - low - height / 2;
+      const score = Math.abs(travel - target) + .15 * Math.abs(center - travel / 2);
+      if (!best || score < best.score) {
+        best = {start: rows[i].top, end: rows[j].top, removed, travel, center, score};
+      }
+    }
+  }
+  if (!best) return null;
+
+  const {start, end, removed, travel, center} = best;
+  const upper = [];
+  const lower = [];
+  const hidden = [];
+  const reveal = [];
+  for (const item of [...panels, ...foliage]) {
+    const {element, top, bottom} = item;
+    const middle = (top + bottom) / 2;
+    if (middle < start || top < low + height + margin) upper.push(element);
+    else if (middle >= end || bottom > high - margin) lower.push(element);
+    else {
+      hidden.push(element);
+      continue;
+    }
+    if (element.matches('.reveal:not(.is-visible)')) reveal.push(element);
+  }
+
+  // Advance the real page position (including its scrollbar) smoothly. Offset
+  // the two sets of panels by the same amount so only the short path is seen.
+  // Their relative separation stays constant throughout the movement.
+  const saved = [...upper, ...lower, ...hidden].map(el => [el, el.style.translate]);
+  // Keep skipped panels out of intersection observers until normal scrolling resumes.
+  for (const el of hidden) el.style.translate = '150vw 0';
+  const restorePanels = preparePanels(reveal);
+  let resume = from;
+  let lastOffset;
+  let lastScroll = from;
+  function place(elements, offset) {
+    const value = offset ? '0 ' + offset + 'px' : '';
+    for (const element of elements) {
+      element.style.translate = value;
+      offsets.set(element, offset);
+    }
+  }
+  return {
+    travel,
+    position(progress) {
+      const visible = travel * (from < to ? progress : 1 - progress);
+      // Use the same easing for the page indicator and for the apparent scroll.
+      const offset = Math.round(removed * visible / travel);
+      if (lastOffset !== offset) {
+        place(upper, offset);
+        place(lower, offset - removed);
+        lastOffset = offset;
+      }
+      resume = low + visible + (visible >= center ? removed : 0);
+      lastScroll = low + visible + offset;
+      return lastScroll;
+    },
+    restore(interrupted) {
+      restorePanels();
+      for (const [el, translate] of saved) {
+        el.style.translate = translate;
+        offsets.delete(el);
+      }
+      // An interruption keeps the panel nearest the centre of the viewport
+      // in place. Respect native history or manual scrolling that already moved it.
+      if (interrupted && Math.abs(window.scrollY - lastScroll) <= 1 && Math.abs(lastScroll - resume) > 1) {
+        window.scrollTo({top: resume, behavior: 'instant'});
+      }
+    },
+  };
+}
 
 export function createAnchorNavigator({getMotion = () => true} = {}) {
   const root = document.documentElement;
@@ -42,7 +192,8 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
     cancelAnimationFrame(frame);
     observer?.disconnect();
     root.style.scrollBehavior = active.behavior;
-    if (active.skip) content.style.opacity = active.opacity;
+    active.restorePanels();
+    active.shortcut?.restore(!active.finished);
     active = null;
   }
 
@@ -83,16 +234,20 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
       return true;
     }
 
-    // Both visible legs follow one cosine curve. Only the position offset changes at halfway.
-    const travel = content ? Math.min(distance, 1.5 * smallViewportHeight()) : distance;
-    const direction = Math.sign(to - from);
-    const duration = Math.min(2200, 650 + 15 * Math.sqrt(travel));
-    const state = {behavior, opacity: content?.style.opacity, skip: travel < distance};
+    const svh = smallViewportHeight();
+    const shortcut = planShortcut(content, from, to, svh);
+    const travel = shortcut?.travel ?? distance;
+    // Increase duration gradually past 150svh to keep peak speed comfortable.
+    const duration = Math.min(2100, 650 + 15 * Math.sqrt(travel) + 210 * Math.max(0, travel / svh - 1.5));
+    const incoming = shortcut ? [] : Array.from(target.querySelectorAll?.('.reveal:not(.is-visible)') || [])
+      .filter(el => {
+        const box = el.getBoundingClientRect();
+        return box.height && box.top + from < to + window.innerHeight + 32 && box.bottom + from > to;
+      });
+    const state = {behavior, shortcut, finished: false, restorePanels: preparePanels(incoming)};
     active = state;
-    let start = performance.now();
-    let halfway = false;
-    let previous = 0;
-    let crossed = false;
+    const start = performance.now();
+    shortcut?.position(0);
     dirty = false;
     observer?.observe(document.body);
     observer?.observe(target);
@@ -103,38 +258,15 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
       if (dirty) {
         dirty = false;
         const next = destination(target);
-        // Ignore browser chrome changes that leave the chapter in place.
-        if (Math.abs(next - to) > 1 && !(state.skip && !crossed && (next - from) * direction > travel)) {
-          return cancel();
-        }
+        if (Math.abs(next - to) > 1) return cancel();
         to = next;
       }
-      let t = Math.min(1, Math.max(0, (now - start) / duration));
-      if (state.skip) {
-        // Keep a partial fade on either side even when frames arrive late.
-        // The two frames at t=.5 conceal the change of position behind the same sky.
-        if (!halfway && previous < .36 && t >= .49) {
-          t = .425;
-        } else if (!halfway && t >= .5) {
-          halfway = true;
-          t = .5;
-        } else if (!crossed && halfway) {
-          crossed = true;
-          t = .5;
-        } else if (crossed && previous <= .52 && t > .64) {
-          t = .575;
-        }
-        start = now - t * duration;
-        previous = t;
-        const alpha = ease(Math.min(1, Math.max(0, (Math.abs(t - .5) - .012) / .15)));
-        if (alpha < 1 || content.style.opacity !== state.opacity) {
-          content.style.opacity = alpha === 1 ? state.opacity : String(alpha);
-        }
-      }
+      const t = clamp((now - start) / duration, 0, 1);
       const progress = ease(t);
-      const top = crossed ? to - direction * travel * (1 - progress) : from + direction * travel * progress;
-      window.scrollTo({top: t === 1 ? to : top, behavior: 'auto'});
+      const top = shortcut ? shortcut.position(progress) : from + (to - from) * progress;
+      window.scrollTo({top: t === 1 ? to : top, behavior: 'instant'});
       if (t === 1) {
+        state.finished = true;
         cancel();
         focusTarget(target);
       } else {
