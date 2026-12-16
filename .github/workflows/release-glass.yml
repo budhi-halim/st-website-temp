@@ -1,0 +1,35 @@
+name: Release verified lightweight glass
+on:
+  push:
+    branches: [release-glass-build]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Transfer verified adaptive assets and check clean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/release/verify.py /tmp/verify.py
+          git switch --detach b49d33238b6fc35fd0fed536a18e4a861ca7c8ae
+          git fetch https://github.com/budhi-halim/st-website-diagnostic.git 5e6e9a3ff3de83dc2dd83874398a1fcbea7d0215
+          git checkout FETCH_HEAD -- assets/photos/responsive
+          test "$(git diff --cached --name-only | wc -l)" -eq 198
+          for f in app.js adaptive-images.js collections.js experience.js toolkit-effects.js sky-entry.js stars-app.js; do node --input-type=module --check < "$f"; done
+          test ! -e selector.html
+          test ! -e diagnostic-fps.js
+          test ! -e .github
+          ! grep -E 'ST_DIAGNOSTIC|diagnostic-glass|docs.google.com|drive.google.com' en/landscape/index.html id/landscape/index.html app.js adaptive-images.js toolkit-effects.js clear-glass.css
+          python -m pip install playwright
+          python -m http.server 8765 >/tmp/server.log 2>&1 &
+          python /tmp/verify.py
+          git config user.name "Sweet Times release"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Add the verified adaptive photo variants"
+          git push origin HEAD:refs/heads/release-glass-output
+          git rev-parse HEAD
