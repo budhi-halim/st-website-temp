@@ -1,3 +1,4 @@
+import {configureResponsivePhoto} from "./adaptive-images.js?v=adaptive20261216";
 async function readList(file) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
@@ -60,7 +61,7 @@ function renderCards(grid, rows, render) {
 function setPhoto(card, image) {
   const img = card.querySelector('img');
   if (!image) {
-    img.removeAttribute('src');
+    configureResponsivePhoto(img, null);
     img.hidden = true;
     return;
   }
@@ -69,8 +70,7 @@ function setPhoto(card, image) {
     if (image[key]) img[key] = image[key];
     else img.removeAttribute(key);
   }
-  const url = new URL(image.src, import.meta.url).href;
-  if (img.src !== url) img.src = url;
+  configureResponsivePhoto(img, image);
 }
 
 export async function loadCollections() {
@@ -84,10 +84,11 @@ export async function loadCollections() {
   };
 
   function mount(photos, language, ui) {
+    const byPath = new Map(Object.values(photos).map(photo => [photo.src, photo]));
     for (const item of [...activities, ...products]) {
       if (typeof item.photo !== 'string' || !item.photo.startsWith('assets/photos/')) continue;
       item.photoSlug = 'photo-' + item.id;
-      photos[item.photoSlug] = {src: item.photo};
+      photos[item.photoSlug] = byPath.get(item.photo) || {src: item.photo};
     }
     for (const section of ['events', 'workshops']) {
       const button = document.querySelector('[data-archive-open="' + section + '"]');
