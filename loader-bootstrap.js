@@ -1,6 +1,4 @@
-/* Prepare the illustrated loader independently of the page's heavier modules.
-   The inline, device-colored screen remains in place until these assets can
-   paint together. This module never changes image URLs or starts a frame loop. */
+ 
 const PREPARATION_TIMEOUT = 12000;
 
 function visibleDeadline(callback, duration) {
@@ -47,7 +45,6 @@ function prepareImage(image, signal) {
       signal.removeEventListener("abort", failed);
       image.dataset.loaderAsset = ready ? "ready" : "failed";
       if (!ready) {
-        // Keep its place, but never show a broken icon or a late decoration.
         image.style.visibility = "hidden";
       }
       resolve(ready);
@@ -122,7 +119,6 @@ function prepareFonts(loader, signal) {
       signal.removeEventListener("abort", failed);
       loader.dataset.loaderFonts = ready ? "ready" : "failed";
       if (!ready) {
-        // A failed font must not swap into an already visible fallback loader.
         loader.style.fontFamily = "Arial, sans-serif";
         const heading = loader.querySelector(".loader-caption");
         if (heading) heading.style.fontFamily = "Georgia, serif";
@@ -139,8 +135,6 @@ function prepareFonts(loader, signal) {
 }
 
 function paintedLoader() {
-  // Two visible callbacks leave a paint opportunity between readiness and the
-  // page-preparation clock. Hidden tabs do not spend the loader's entrance.
   return new Promise(resolve => {
     let frame = null;
     let frames = 0;
@@ -184,8 +178,6 @@ function revealLoader(loader, ready) {
       ? "Beberapa detail belum berhasil disiapkan. Silakan coba lagi."
       : "A few details could not be prepared. Please try again.";
   }
-  // Both class changes occur in one task: the device-colored screen snaps into
-  // the completed illustration, without an opacity transition between them.
   root.classList.add("boot-loader-ready");
   root.classList.remove("boot-preparing");
 }
@@ -251,8 +243,6 @@ async function prepareLoader() {
 }
 
 export const loaderReady = prepareLoader().catch(async () => {
-  // Even an unsupported browser API must release the blank stage. The inline
-  // recovery handlers remain available if the main application cannot start.
   const loader = document.querySelector(".scene-loader");
   if (loader && document.documentElement.classList.contains("booting")) {
     for (const image of loader.querySelectorAll("img")) {

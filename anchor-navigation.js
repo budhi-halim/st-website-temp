@@ -1,4 +1,3 @@
-// Measure once per layout, then animate only the prepared content layer.
 const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
 const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
 let navigation = null;
@@ -7,8 +6,6 @@ export function navigationScrollPosition() {
   return navigation?.scroll ?? window.scrollY;
 }
 
-// Foliage and chapter geometry use actual visual displacement, not the
-// virtual scrollbar distance. Cache inherited panel offsets for each jump.
 export function navigationOffset(element) {
   const state = navigation;
   if (!state || !element) return 0;
@@ -95,8 +92,6 @@ function measureLayout(layer, warm = false) {
   }
   const layout = {unit, items: panels.concat(foliage), rows, routes: new Map()};
   if (warm && layer && layer.children.length) {
-    // Precompute the common menu-to-menu paths only when the browser is idle.
-    // Scroll positions between chapters are still handled on demand.
     const stops = Array.from(layer.children, destination);
     const height = window.innerHeight;
     for (let i = 0; i < stops.length; ++i) {
@@ -115,7 +110,6 @@ function routeKey(low, high, height) {
   return [Math.round(low), Math.round(high), height].join('/');
 }
 
-// Keep the join between complete rows, with a target of 225svmin.
 function chooseShortcut(layout, from, to, height) {
   const {unit, rows: allRows} = layout;
   const distance = Math.abs(to - from);
@@ -149,8 +143,6 @@ function stageJourney(layer, layout, from, to) {
   const low = Math.min(from, to), high = Math.max(from, to);
   const key = routeKey(low, high, height);
   const plan = layout.routes.has(key) ? layout.routes.get(key) : chooseShortcut(layout, low, high, height);
-  // Even short journeys can run as a single compositor animation. They
-  // retain every panel, and their displacement is the full distance.
   const removed = plan?.removed ?? 0;
   const travel = high - low - removed;
   const center = plan ? plan.center + plan.low - low : travel / 2;
@@ -169,8 +161,6 @@ function stageJourney(layer, layout, from, to) {
       const upper = middle < plan.start || top < low + height + margin;
       const lower = !upper && (middle >= plan.end || bottom > high - margin);
       if (!upper && !lower) {
-        // Only skipped panels inside the short track can enter the viewport.
-        // Leave distant chapters and their observers untouched.
         if (bottom >= viewTop && top <= viewEnd) {
           hidden.push([element, element.style.translate, element.style.visibility]);
           element.style.translate = '150vw 0';
@@ -203,7 +193,6 @@ function stageJourney(layer, layout, from, to) {
     prepare(duration) {
       if (!layer.animate) return;
       try {
-        // Start with the browser's next paint without a two-frame hold.
         animation = layer.animate([
           {transform: 'translate3d(0,0,0)'},
           {transform: 'translate3d(0,' + displacement + 'px,0)'}
@@ -236,8 +225,6 @@ function stageJourney(layer, layout, from, to) {
       }
       restorePanels();
       navigation = null;
-      // The layer and real document swap positions within the same task.
-      // Manual/native movement takes precedence over an interrupted journey.
       if (!interrupted || unchanged) window.scrollTo({top: interrupted ? resume : to, behavior: 'instant'});
       state.scroll = window.scrollY;
       notify('st:anchor-end');
@@ -322,7 +309,7 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
       try {
         history.pushState(history.state, '', url.href);
         document.dispatchEvent(new CustomEvent('st:navigate', {detail}));
-      } catch { /* History restrictions do not block navigation. */ }
+      } catch {   }
     }
     if (!getMotion() || reduced?.matches || distance < 48) {
       window.scrollTo({top: to, behavior: 'instant'});
@@ -335,8 +322,6 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
     root.style.overflowAnchor = 'none';
     const journey = stageJourney(layer, layout, from, to);
     const travel = journey?.travel ?? distance;
-    // Shorten the old slow start. Tie duration to the visible path, including
-    // the handful of routes that need extra space for tall cards.
     const duration = clamp(350 + 285 * travel / window.innerHeight, 390, 1300);
     const incoming = journey ? [] : Array.from(target.querySelectorAll?.('.reveal:not(.is-visible)') || [])
       .filter(el => {
@@ -355,8 +340,6 @@ export function createAnchorNavigator({getMotion = () => true} = {}) {
       const finished = journey ? journey.position(t) : t >= 1;
       if (dirty) {
         dirty = false;
-        // Sample the animated transform before measuring the target.
-        // Otherwise a resize observer may compare two different frames.
         const next = destination(target);
         if (Math.abs(next - to) > 1) return cancel();
         to = next;

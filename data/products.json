@@ -9,11 +9,7 @@
       "description": {
         "id": "Pilihan kemasan papan besar, papan sedang, bulat, dan paket mendoan. Tersedia pilihan kedelai GMO dan non-GMO.",
         "en": "Available in large and medium blocks, round packs, and mendoan packs. GMO and non-GMO soybean choices are offered."
-      },
-      "sourcePages": [
-        6,
-        8
-      ]
+      }
     },
     {
       "id": "non-soy",
@@ -24,8 +20,7 @@
       "description": {
         "id": "Tempe Full Almond.",
         "en": "Full Almond tempeh."
-      },
-      "sourcePage": 7
+      }
     },
     {
       "id": "mixed",
@@ -36,8 +31,7 @@
       "description": {
         "id": "Paduan kedelai dengan almond, tolo dan wijen, green pea, azuki dan wijen, atau quinoa.",
         "en": "Soybeans combined with almonds, red cowpeas and sesame, green peas, azuki beans and sesame, or quinoa."
-      },
-      "sourcePage": 7
+      }
     },
     {
       "id": "chips",
@@ -48,11 +42,7 @@
       "description": {
         "id": "Tempe diiris tipis, dibumbui, kemudian digoreng dengan minyak nabati.",
         "en": "Tempeh is thinly sliced, seasoned, and fried in vegetable oil."
-      },
-      "sourcePages": [
-        9,
-        10
-      ]
+      }
     }
   ],
   "products": [
@@ -68,8 +58,7 @@
       },
       "group": "soy",
       "variants": [],
-      "photoSlug": "tempe-papan-besar",
-      "sourcePage": 6
+      "photoSlug": "tempe-papan-besar"
     },
     {
       "id": "soy-medium",
@@ -83,8 +72,7 @@
       },
       "group": "soy",
       "variants": [],
-      "photoSlug": "tempe-papan-sedang",
-      "sourcePage": 6
+      "photoSlug": "tempe-papan-sedang"
     },
     {
       "id": "soy-round",
@@ -98,8 +86,7 @@
       },
       "group": "soy",
       "variants": [],
-      "photoSlug": "tempe-papan-bulat",
-      "sourcePage": 6
+      "photoSlug": "tempe-papan-bulat"
     },
     {
       "id": "mendoan",
@@ -113,8 +100,7 @@
       },
       "group": "soy",
       "variants": [],
-      "photoSlug": "tempe-mendoan",
-      "sourcePage": 6
+      "photoSlug": "tempe-mendoan"
     },
     {
       "id": "full-almond",
@@ -150,8 +136,7 @@
           }
         }
       ],
-      "photoSlug": "tempe-almond-full",
-      "sourcePage": 7
+      "photoSlug": "tempe-almond-full"
     },
     {
       "id": "soy-almond",
@@ -187,8 +172,7 @@
           }
         }
       ],
-      "photoSlug": "tempe-almond-mix",
-      "sourcePage": 7
+      "photoSlug": "tempe-almond-mix"
     },
     {
       "id": "soy-tolo-sesame",
@@ -224,8 +208,7 @@
           }
         }
       ],
-      "photoSlug": "tempe-tolo-mix",
-      "sourcePage": 7
+      "photoSlug": "tempe-tolo-mix"
     },
     {
       "id": "soy-green-pea",
@@ -261,8 +244,7 @@
           }
         }
       ],
-      "photoSlug": "tempe-green-pea-mix",
-      "sourcePage": 7
+      "photoSlug": "tempe-green-pea-mix"
     },
     {
       "id": "soy-azuki-sesame",
@@ -298,8 +280,7 @@
           }
         }
       ],
-      "photoSlug": "tempe-azuki-mix",
-      "sourcePage": 7
+      "photoSlug": "tempe-azuki-mix"
     },
     {
       "id": "soy-quinoa",
@@ -335,8 +316,7 @@
           }
         }
       ],
-      "photoSlug": "tempe-quinoa",
-      "sourcePage": 7
+      "photoSlug": "tempe-quinoa"
     },
     {
       "id": "non-gmo",
@@ -350,8 +330,7 @@
       },
       "group": "soy",
       "variants": [],
-      "photoSlug": "tempe-non-gmo",
-      "sourcePage": 8
+      "photoSlug": "tempe-non-gmo"
     },
     {
       "id": "tempe-chips",
@@ -371,8 +350,7 @@
             "id": "Daun Jeruk Purut",
             "en": "Kaffir Lime Leaf"
           },
-          "veganLabel": false,
-          "sourcePage": 10
+          "veganLabel": false
         },
         {
           "id": "balado",
@@ -380,8 +358,7 @@
             "id": "Balado",
             "en": "Balado"
           },
-          "veganLabel": false,
-          "sourcePage": 10
+          "veganLabel": false
         },
         {
           "id": "sagu-original",
@@ -389,8 +366,7 @@
             "id": "Sagu Original",
             "en": "Sago Original"
           },
-          "veganLabel": false,
-          "sourcePage": 10
+          "veganLabel": false
         },
         {
           "id": "sagu-smoky-bbq",
@@ -398,8 +374,7 @@
             "id": "Sagu Smoky BBQ",
             "en": "Sago Smoky BBQ"
           },
-          "veganLabel": false,
-          "sourcePage": 10
+          "veganLabel": false
         },
         {
           "id": "sagu-spicy-rendang",
@@ -407,8 +382,7 @@
             "id": "Sagu Spicy Rendang",
             "en": "Sago Spicy Rendang"
           },
-          "veganLabel": false,
-          "sourcePage": 10
+          "veganLabel": false
         },
         {
           "id": "sagu-savory-cheese",
@@ -416,8 +390,7 @@
             "id": "Sagu Savory Cheese",
             "en": "Sago Savory Cheese"
           },
-          "veganLabel": false,
-          "sourcePage": 10
+          "veganLabel": false
         },
         {
           "id": "sagu-original-vegan",
@@ -425,8 +398,7 @@
             "id": "Sagu Original (Vegan)",
             "en": "Sago Original (Vegan)"
           },
-          "veganLabel": true,
-          "sourcePage": 10
+          "veganLabel": true
         },
         {
           "id": "sagu-balado-vegan",
@@ -434,16 +406,10 @@
             "id": "Sagu Balado (Vegan)",
             "en": "Sago Balado (Vegan)"
           },
-          "veganLabel": true,
-          "sourcePage": 10
+          "veganLabel": true
         }
       ],
-      "photoSlug": "tempe-chips-complete",
-      "sourcePage": 9,
-      "sourcePages": [
-        9,
-        10
-      ]
+      "photoSlug": "tempe-chips-complete"
     }
   ]
 }

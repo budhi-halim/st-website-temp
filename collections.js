@@ -1,4 +1,3 @@
-// Keep the server-rendered cards usable while fetching the editable collections.
 async function readList(file) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
@@ -47,7 +46,6 @@ function archiveRows(data, category) {
     }).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-// Reuse existing cards where possible, including their prepared images and surfaces.
 function renderCards(grid, rows, render) {
   const sample = grid.firstElementChild;
   const cards = Array.from(grid.children);
@@ -86,7 +84,6 @@ export async function loadCollections() {
   };
 
   function mount(photos, language, ui) {
-    // A new photo can be specified directly without editing the initial preload manifest.
     for (const item of [...activities, ...products]) {
       if (typeof item.photo !== 'string' || !item.photo.startsWith('assets/photos/')) continue;
       item.photoSlug = 'photo-' + item.id;
